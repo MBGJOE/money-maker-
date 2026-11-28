@@ -127,13 +127,16 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 |---|---|---|
 | Find Your Path levels and milestone ladder | Yes | Yes |
 | Freedom Ratio explained | Yes | Yes |
-| Grow then flip strategy | Concept | Exact funds and % |
+| Grow then flip strategy | Concept | Exact funds and %, 7% flip |
 | Every account setup (Roth, brokerage, crypto) | No | Yes |
 | Flip plan and tax chunking | No | Yes |
 | Kids' accounts and 529 schedule | No | Yes |
 | Protect the Dynasty | No | Yes |
 | Trade checklist | No | Yes |
 | Freedom Ratio tracker | No | Yes |
+| Credit Playbook | Yes | Yes |
+| Scam Radar | Yes | Yes |
+| Where Everything Goes (account placement) | No | Yes |
 
 **Buttons under the table:** Get the Free Blueprint · Get the Full Edition
 
