@@ -4,7 +4,7 @@
 
 **Headline:** Broke to Rich. Same Machine, Different Starting Line.
 
-**Subhead:** The exact blueprint I use to build generational wealth, from $0 to dynasty. No gatekeeping.
+**Subhead:** Retire early off your brokerage. Retire even richer at 59½ off your Roth. Here's the exact machine I use, from $0 to dynasty. No gatekeeping.
 
 **Buttons:**
 - Primary: **Get the Free Blueprint** (links to the free edition on Gumroad: goodjoint.gumroad.com/l/MBGJOEFree)
@@ -87,6 +87,33 @@
 **Email field placeholder:** Your email
 
 **Button:** Send me the free blueprint.
+
+---
+
+## 2b. When Can I Be Free? (two retirements calculator)
+
+**Section title:** When Can I Be Free?
+
+**Intro:** Two retirements, one machine. Your brokerage pays your bills so you can quit early. Your Roth keeps growing untouched, so at 59½ you're even more set.
+
+**Inputs:** Your age, Monthly bills ($), Already invested ($), Investing per month ($)
+
+**How it works:**
+- Freedom Number = monthly bills × 12 ÷ 6.5% (the flip yield)
+- Monthly investing splits about 72% brokerage, 28% Roth (Roth capped at $7,500 a year)
+- Growth about 7% a year in today's dollars
+- Early freedom = the age the brokerage reaches the Freedom Number. After that, contributions stop and the pile stays whole.
+- At 59½ = the Roth's value, plus what it would pay monthly at 6.5%
+
+**Outputs:**
+- "Age [X]. Early freedom. Your brokerage hits [Freedom Number] and pays your [bills] a month in bills."
+- "[Roth value]. At 59½, your Roth. Tax free, on top of everything. That's about [amount] more a month if you flip it."
+- If never reached in 60 years: "Not yet. Raise your monthly investing or lower your bills and watch this change."
+- A small chart of the brokerage (green) and Roth (gold) by age, with the Freedom Number line
+
+**Button:** Get the Free Blueprint to start your path
+
+**Note:** Illustration only, not a promise. Assumes about 7% yearly growth in today's dollars, a 6.5% flip yield, and your monthly investing split like the blueprint (about 72% brokerage, 28% Roth, Roth capped at $7,500 a year). Real returns vary a lot. Not financial advice.
 
 ---
 

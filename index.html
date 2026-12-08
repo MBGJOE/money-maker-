@@ -93,6 +93,18 @@
     .result p { margin: 8px 0; color: var(--text); }
     .result .btn { margin-top: 10px; }
     .calc label { display: block; margin-bottom: 14px; font-weight: 600; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 14px; }
+    .free-out { border-top: 1px solid var(--line); padding-top: 14px; }
+    .free-hint { color: var(--muted); margin: 0; }
+    .free-row { display: flex; gap: 12px; align-items: baseline; margin: 6px 0 10px; }
+    .free-row .big { font-size: 26px; font-weight: 800; color: var(--green); white-space: nowrap; }
+    .free-row .gold { color: var(--gold); }
+    .free-row p { margin: 0; color: var(--text); }
+    .free-row small { display: block; color: var(--muted); }
+    .free-chart { width: 100%; height: auto; margin-top: 8px; }
+    .free-legend { font-size: 13px; color: var(--muted); }
+    .lg { display: inline-block; width: 12px; height: 3px; margin: 0 6px 3px 10px; border-radius: 2px; }
+    .lg.b { background: var(--green); margin-left: 0; } .lg.r { background: var(--gold); }
     .calc input { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; font: inherit; font-size: 18px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
     .ratio-out { font-size: 28px; font-weight: 800; color: var(--green); margin-top: 6px; }
     .ratio-meaning { margin: 6px 0 0; color: var(--text); }
@@ -132,7 +144,7 @@
           title="" tabindex="-1" allow="autoplay; encrypted-media"></iframe>
       </div>
       <h1>Broke to Rich.<br><span>Same Machine, Different Starting Line.</span></h1>
-      <p>The exact blueprint I use to build generational wealth, from $0 to dynasty. No gatekeeping.</p>
+      <p>Retire early off your brokerage. Retire even richer at 59½ off your Roth. Here's the exact machine I use, from $0 to dynasty. No gatekeeping.</p>
       <a class="btn" href="https://goodjoint.gumroad.com/l/MBGJOEFree" target="_blank" rel="noopener">Get the Free Blueprint</a>
       <a class="btn ghost" href="https://goodjoint.gumroad.com/l/MBGJOE" target="_blank" rel="noopener">Get the Full Edition</a>
     </header>
@@ -192,6 +204,27 @@
         <p><strong>Goal:</strong> <span id="rGoal"></span></p>
         <a class="btn" href="https://goodjoint.gumroad.com/l/MBGJOEFree" target="_blank" rel="noopener">Send me the free blueprint.</a>
       </div>
+    </section>
+
+    <!-- RETIRE EARLY CALCULATOR -->
+    <section id="free-calc">
+      <h2>When Can I Be Free?</h2>
+      <p class="sub">Two retirements, one machine. Your brokerage pays your bills so you can quit early. Your Roth keeps growing untouched, so at 59½ you're even more set.</p>
+      <div class="card calc">
+        <div class="calc-grid">
+          <label>Your age<input type="number" id="fAge" min="16" max="80" step="1" inputmode="numeric" placeholder="25"></label>
+          <label>Monthly bills ($)<input type="number" id="fBills" min="0" step="50" inputmode="decimal" placeholder="3500"></label>
+          <label>Already invested ($)<input type="number" id="fHave" min="0" step="100" inputmode="decimal" placeholder="5000"></label>
+          <label>Investing per month ($)<input type="number" id="fMonthly" min="0" step="50" inputmode="decimal" placeholder="800"></label>
+        </div>
+        <div class="free-out" id="fOut">
+          <p class="free-hint">Fill in all 4 to see your two retirements.</p>
+        </div>
+        <svg class="free-chart" id="fChart" viewBox="0 0 320 140" role="img" aria-label="Brokerage and Roth growth by age" hidden></svg>
+        <div class="free-legend" id="fLegend" hidden><span class="lg b"></span>Brokerage <span class="lg r"></span>Roth</div>
+        <p style="margin-top:14px"><a class="btn" href="https://goodjoint.gumroad.com/l/MBGJOEFree" target="_blank" rel="noopener">Get the Free Blueprint to start your path</a></p>
+      </div>
+      <p class="note">Illustration only, not a promise. Assumes about 7% yearly growth in today's dollars, a 6.5% flip yield, and your monthly investing split like the blueprint (about 72% brokerage, 28% Roth, Roth capped at $7,500 a year). Real returns vary a lot. Not financial advice.</p>
     </section>
 
     <!-- FREEDOM RATIO CALCULATOR -->
@@ -371,6 +404,61 @@
     result.hidden = false;
     result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
+
+  // When Can I Be Free? calculator
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const GROWTH = 0.07, FLIP = 0.065, ROTH_CAP = 7500 / 12, ROTH_AGE = 59.5;
+    const money = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : n >= 1e5 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
+    function run() {
+      const age = parseFloat($('fAge').value), bills = parseFloat($('fBills').value),
+        have = parseFloat($('fHave').value), monthly = parseFloat($('fMonthly').value);
+      const out = $('fOut'), chart = $('fChart'), legend = $('fLegend');
+      if (![age, bills, have, monthly].every((v) => v >= 0) || !(bills > 0) || !(age > 0)) {
+        out.innerHTML = '<p class="free-hint">Fill in all 4 to see your two retirements.</p>';
+        chart.hidden = legend.hidden = true; return;
+      }
+      const target = (bills * 12) / FLIP;
+      const roth = Math.min(monthly * 0.28, ROTH_CAP), brok = monthly - roth, g = Math.pow(1 + GROWTH, 1 / 12) - 1;
+      let b = have, r = 0, m = 0, freeAt = b >= target ? 0 : null;
+      const pts = [[age, b, r]];
+      const endAge = Math.max(ROTH_AGE, age + 1);
+      for (m = 1; age + m / 12 <= Math.max(endAge, age + 60) && (age + m / 12 <= endAge || freeAt === null); m++) {
+        const working = freeAt === null;
+        if (working) b = b * (1 + g) + brok; // after the flip, you live off the payouts and the pile stays whole
+        r = r * (1 + g) + (working ? roth : 0);
+        if (working && b >= target) freeAt = m;
+        if (m % 12 === 0) pts.push([age + m / 12, b, r]);
+      }
+      // values at 59½: brokerage stays whole after the flip (you live off its payouts), Roth keeps compounding
+      const at = (a) => pts.reduce((best, p) => Math.abs(p[0] - a) < Math.abs(best[0] - a) ? p : best, pts[0]);
+      const roth59 = at(ROTH_AGE)[2];
+      let html = '';
+      if (freeAt === null) {
+        html += `<div class="free-row"><span class="big">Not yet</span><p>At this pace your brokerage doesn't reach your Freedom Number (${money(target)}) in 60 years.<small>Raise your monthly investing or lower your bills and watch this change.</small></p></div>`;
+      } else {
+        const freeAge = age + freeAt / 12;
+        html += `<div class="free-row"><span class="big">Age ${Math.floor(freeAge)}</span><p><b>Early freedom.</b> Your brokerage hits ${money(target)} and pays your ${money(bills)} a month in bills.<small>${freeAt === 0 ? "You're there now. Time to flip." : `That's about ${Math.ceil(freeAt / 12)} years from now.`}</small></p></div>`;
+      }
+      if (age < ROTH_AGE && roth59 > 0) {
+        html += `<div class="free-row"><span class="big gold">${money(roth59)}</span><p><b>At 59½, your Roth.</b> Tax free, on top of everything. That's about ${money((roth59 * FLIP) / 12)} more a month if you flip it.<small>Even more set, right when most people are just starting to retire.</small></p></div>`;
+      }
+      out.innerHTML = html;
+      // chart
+      const maxV = Math.max(...pts.map((p) => Math.max(p[1], p[2])), target) || 1;
+      const x0 = pts[0][0], x1 = pts[pts.length - 1][0] || x0 + 1;
+      const X = (a) => 10 + ((a - x0) / Math.max(x1 - x0, 1)) * 300, Y = (v) => 128 - (v / maxV) * 112;
+      const line = (i) => pts.map((p, k) => `${k ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[i]).toFixed(1)}`).join(' ');
+      chart.innerHTML = `<line x1="10" x2="310" y1="${Y(target).toFixed(1)}" y2="${Y(target).toFixed(1)}" stroke="#9aa8a0" stroke-dasharray="4 4" stroke-width="1"/>
+        <text x="12" y="${(Y(target) - 4).toFixed(1)}" fill="#9aa8a0" font-size="9">Freedom Number ${money(target)}</text>
+        <path d="${line(1)}" fill="none" stroke="#2ee77a" stroke-width="2.5"/>
+        <path d="${line(2)}" fill="none" stroke="#f5c542" stroke-width="2.5"/>
+        <text x="10" y="139" fill="#9aa8a0" font-size="9">Age ${Math.round(x0)}</text>
+        <text x="310" y="139" fill="#9aa8a0" font-size="9" text-anchor="end">Age ${Math.round(x1)}</text>`;
+      chart.hidden = legend.hidden = false;
+    }
+    ['fAge', 'fBills', 'fHave', 'fMonthly'].forEach((id) => $(id).addEventListener('input', run));
+  })();
 
   // Freedom Ratio calculator
   const bills = document.getElementById('bills');
