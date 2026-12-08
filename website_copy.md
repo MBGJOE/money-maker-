@@ -129,7 +129,7 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 | Freedom Ratio explained | Yes | Yes |
 | Credit Playbook | Yes | Yes |
 | Scam Radar | Yes | Yes |
-| Grow then flip strategy | Concept | Exact funds and %, 7% flip |
+| Grow then flip strategy | Concept | Exact funds and %, 6.5% flip |
 | Every account setup (Roth, Rollover, brokerage, crypto) | No | Yes |
 | Where Everything Goes (account placement) | No | Yes |
 | Flip plan and tax chunking | No | Yes |
