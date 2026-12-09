@@ -164,6 +164,8 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 | Protect the Dynasty | No | Yes |
 | Trade checklist | No | Yes |
 | Freedom Ratio tracker | No | Yes |
+| Crash Playbook (every crash type and who wins) | No | Yes |
+| Crash proof flip with cash paycheck buffer | No | Yes |
 
 **Buttons under the table:** Get the Free Blueprint · Get the Full Edition
 
