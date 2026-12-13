@@ -171,6 +171,52 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 
 ---
 
+## 4b. MBG JOE Neon Edge (trading indicator)
+
+**Tag:** NEW · TRADING INDICATOR
+
+**Section title:** MBG JOE Neon Edge
+
+**Subhead:** My own indicator. Key levels, Fair Value Gap zones and graded BUY/SELL signals, all labeled in plain English. Works on TradingView (free plan too) and Webull Desktop.
+
+**Picture:** 15m chart illustration (img/neon-edge-mockup.png). Note under it: Illustration of what the indicator draws. Not a real trade.
+
+**Three rules:** Green = up · Red = down · Read the newest label
+
+**Works on your platform:** One download. Open it, tap the app you trade on, and follow the steps. New platforms are free updates for buyers.
+- TradingView: ✓ Web, desktop, phone
+- Webull Desktop: ✓ 4 versions, 1m to yearly
+- Coming soon: thinkorswim, NinjaTrader 8, MetaTrader 5, MetaTrader 4, TradeStation, cTrader
+
+**Discord box:** **Free signals daily in our Discord.** A morning game plan at 8:45am ET, live signals from the Neon Edge rules, and market news. Educational, not financial advice. Button: Join the Discord
+
+**FREE card (Levels & Zones):**
+- Previous day, week, month, quarter, half-year and year highs and lows
+- Overnight, pre-market and after-hours highs and lows
+- Fair Value Gap buy and sell zones, IFVG flips, BAG labels, opening gaps
+- NOW label: where price is, what's above and below
+- Button: Get Neon Edge Free (goodjoint.gumroad.com/l/NeonEdgeFree)
+
+**FULL card (Everything + Signals):**
+- Everything in Free
+- BUY/SELL signals graded A+, A or B by a 7-check score, from the 15m chart up
+- BEST ENTRY on every signal, with FILLED or "don't chase"
+- Stop-loss and take-profit zones drawn on every signal
+- TP1 then trailing-stop runner aimed at TP2
+- Settings tuned per chart size on 23 tickers, daily back to 2000
+- Signals pause in sideways markets and news spikes
+- SIGNALS ONLY clean chart option
+- Alerts, Webull versions, setup and How to Read guides
+- Button: Buy Neon Edge, $29 (goodjoint.gumroad.com/l/NeonEdge)
+
+**Note:** Signals appear after a candle closes, so they react instead of guessing. Expect losing trades and losing streaks. It doesn't predict the market.
+
+**Disclaimer box (word for word, same as Gumroad):** Results not guaranteed. No indicator can promise profits. Past results, including any examples or screenshots, do not guarantee future results. You are fully responsible for your own trading decisions and any losses. MBG JOE is not a licensed financial advisor, and nothing here is a recommendation to buy or sell anything. **Educational tool, not financial advice. Trading involves risk. Never trade money you can't afford to lose.**
+
+**Help for buyers:** mbgjoe.business@gmail.com
+
+---
+
 ## 5. Footer
 
 For education only. Not financial advice. Investing has risk, and you can lose money.
