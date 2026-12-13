@@ -117,6 +117,22 @@
     .editions .card p { margin-bottom: 16px; }
     .editions .price { font-size: 36px; }
 
+    .newpill { margin: 18px 0 0; }
+    .newpill a { display: inline-block; font-size: 13px; font-weight: 700; color: #3DFFB5; text-decoration: none; border: 1px solid rgba(61,255,181,.45); border-radius: 30px; padding: 6px 14px; background: rgba(61,255,181,.06); }
+    .neon h2 { font-size: 30px; }
+    .neon .nm { color: #3DFFB5; text-shadow: 0 0 16px rgba(61,255,181,.45); }
+    .neon .np { color: #FF4FA3; text-shadow: 0 0 16px rgba(255,79,163,.45); }
+    .neon-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #3DE8FF; border: 1px solid rgba(61,232,255,.5); border-radius: 20px; padding: 3px 10px; margin-bottom: 10px; }
+    .neon-shot { width: 100%; border-radius: 14px; border: 1px solid #2A3160; box-shadow: 0 0 30px rgba(61,255,181,.12); display: block; }
+    .neon-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+    .nr { border-radius: 10px; padding: 10px 6px; text-align: center; font-weight: 800; font-size: 14px; color: #0D1021; }
+    .nr.mint { background: #3DFFB5; } .nr.pink { background: #FF4FA3; } .nr.cyan { background: #3DE8FF; }
+    .neon-cards .card { background: #0F1330; border-color: #262C57; }
+    .neon-full { border-color: rgba(255,79,163,.5) !important; box-shadow: 0 0 24px rgba(255,79,163,.12); }
+    .neon-list { margin: 8px 0 16px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .neon-list li { margin-bottom: 4px; }
+    .btn.neon-buy { background: #FF4FA3; color: #0D1021; }
+
     @media (max-width: 560px) {
       nav .links a { margin-left: 10px; }
       .hero { padding: 48px 0 40px; }
@@ -147,6 +163,7 @@
       <p>Retire early off your brokerage. Retire even richer at 59½ off your Roth. Here's the exact machine I use, from $0 to dynasty. No gatekeeping.</p>
       <a class="btn" href="https://goodjoint.gumroad.com/l/MBGJOEFree" target="_blank" rel="noopener">Get the Free Blueprint</a>
       <a class="btn ghost" href="https://goodjoint.gumroad.com/l/MBGJOE" target="_blank" rel="noopener">Get the Full Edition</a>
+      <p class="newpill"><a href="#neon-edge">NEW: MBG Joe Neon Edge trading indicator &rarr;</a></p>
     </header>
 
     <!-- STORY -->
@@ -281,6 +298,48 @@
           <a class="btn" href="https://goodjoint.gumroad.com/l/MBGJOE" target="_blank" rel="noopener">Get the Full Edition</a>
         </div>
       </div>
+    </section>
+
+    <!-- NEON EDGE INDICATOR -->
+    <section id="neon-edge" class="neon">
+      <div class="neon-tag">NEW &middot; TRADING INDICATOR</div>
+      <h2>MBG Joe <span class="nm">Neon</span> <span class="np">Edge</span></h2>
+      <p class="sub">My own indicator. Key levels, Fair Value Gap zones and graded BUY/SELL signals, all labeled in plain English. Works on TradingView (free plan too) and Webull Desktop.</p>
+      <img class="neon-shot" src="img/neon-edge-mockup.png" alt="MBG Joe Neon Edge on a chart: key levels, buy and sell zones, a graded BUY signal with stop and targets, and a trailing stop" loading="lazy">
+      <p class="note" style="margin-top:6px">Illustration of what the indicator draws. Not a real trade.</p>
+      <div class="neon-rules">
+        <div class="nr mint">Mint = up</div>
+        <div class="nr pink">Pink = down</div>
+        <div class="nr cyan">Read the newest label</div>
+      </div>
+      <div class="grid neon-cards">
+        <div class="card">
+          <div class="num" style="color:#3DFFB5">FREE</div>
+          <h3>Levels &amp; Zones</h3>
+          <ul class="neon-list">
+            <li>Previous day, week, month, quarter, half-year and year highs and lows</li>
+            <li>Overnight, pre-market and after-hours highs and lows</li>
+            <li>Fair Value Gap buy and sell zones, IFVG flips, BAG labels, opening gaps</li>
+            <li>NOW label: where price is, what's above and below</li>
+          </ul>
+          <a class="btn ghost" href="https://goodjoint.gumroad.com/l/NeonEdgeFree">Get Neon Edge Free</a>
+        </div>
+        <div class="card neon-full">
+          <div class="num" style="color:#FF4FA3">FULL</div>
+          <h3>Everything + Signals</h3>
+          <ul class="neon-list">
+            <li>Everything in Free</li>
+            <li>BUY/SELL signals graded A+, A or B by a 7-check score</li>
+            <li>Stop-loss and take-profit zones drawn on every signal</li>
+            <li>TP1 then trailing-stop runner aimed at TP2</li>
+            <li>Auto Day Trading / Scalping and Swing modes</li>
+            <li>CHOP mode range scalps and a news pause</li>
+            <li>Alerts, Webull versions, setup and How to Read guides</li>
+          </ul>
+          <a class="btn neon-buy" href="https://goodjoint.gumroad.com/l/NeonEdge">Buy Neon Edge</a>
+        </div>
+      </div>
+      <p class="note">Signals appear after a candle closes, so they react instead of guessing, and some trades will hit the stop. It doesn't predict the market. Educational tool, not financial advice. Trading involves risk.</p>
     </section>
 
     <!-- REFERRAL LINKS -->
@@ -483,5 +542,6 @@
   bills.addEventListener('input', updateRatio);
   income.addEventListener('input', updateRatio);
 </script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>
