@@ -138,6 +138,8 @@
     .pfm span { font-size: 12px; color: #00E676; }
     .neon-free-sig { margin: 16px 0 4px; padding: 14px 16px; border: 1px solid rgba(24,255,255,.4); border-radius: 12px; background: rgba(24,255,255,.05); line-height: 1.5; }
     .neon-free-sig .btn { margin-top: 12px; display: table; }
+    .neon-opts { margin: 18px 0 6px; padding: 14px 16px; border: 1px solid rgba(255,215,64,.45); border-radius: 12px; background: rgba(255,215,64,.04); }
+    .neon-opts h3 { margin: 0 0 6px; color: #FFD740; }
     .pfm.soon { border-color: #262C57; opacity: .55; }
     .pfm.soon span { color: var(--muted); }
     .neon-disc { margin-top: 14px; font-size: 13px; color: var(--muted); }
@@ -361,10 +363,22 @@
             <li>Settings tuned per chart size on 23 tickers, daily back to 2000</li>
             <li>Signals pause in sideways markets and news spikes</li>
             <li>SIGNALS ONLY clean chart option</li>
+            <li>Options expiry hint on every signal (not backtested)</li>
             <li>Alerts, Webull versions, setup and How to Read guides</li>
           </ul>
           <a class="btn neon-buy" href="https://goodjoint.gumroad.com/l/NeonEdge">Buy Neon Edge, $29</a>
         </div>
+      </div>
+      <div class="neon-opts">
+        <h3>Options &amp; LEAPS</h3>
+        <p>Every signal also shows how far out to pick an option expiry, based on how long trades lasted in testing:</p>
+        <ul class="neon-list">
+          <li><b>Day trades (15m):</b> 3+ days out, not 0DTE</li>
+          <li><b>Swing (1h):</b> 1 to 2 weeks out</li>
+          <li><b>Daily:</b> about 6 months out</li>
+          <li><b>Weekly:</b> LEAPS-style, about 2 years out. These are the rarest signals, about 4 a year across the tickers tested.</li>
+        </ul>
+        <p class="note" style="margin:8px 0 0">Option prices were NOT backtested. Time decay, volatility drops and wide bid/ask spreads can lose money even when the stock call is right. Options can go to zero.</p>
       </div>
       <p class="note">Signals appear after a candle closes, so they react instead of guessing. Expect losing trades and losing streaks. It doesn't predict the market.</p>
       <div class="disclaimer neon-disc">

@@ -206,8 +206,16 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 - Settings tuned per chart size on 23 tickers, daily back to 2000
 - Signals pause in sideways markets and news spikes
 - SIGNALS ONLY clean chart option
+- Options expiry hint on every signal (not backtested)
 - Alerts, Webull versions, setup and How to Read guides
 - Button: Buy Neon Edge, $29 (goodjoint.gumroad.com/l/NeonEdge)
+
+**Options & LEAPS box:** Every signal also shows how far out to pick an option expiry, based on how long trades lasted in testing:
+- Day trades (15m): 3+ days out, not 0DTE
+- Swing (1h): 1 to 2 weeks out
+- Daily: about 6 months out
+- Weekly: LEAPS-style, about 2 years out. These are the rarest signals, about 4 a year across the tickers tested.
+- Small print: Option prices were NOT backtested. Time decay, volatility drops and wide bid/ask spreads can lose money even when the stock call is right. Options can go to zero.
 
 **Note:** Signals appear after a candle closes, so they react instead of guessing. Expect losing trades and losing streaks. It doesn't predict the market.
 
