@@ -149,6 +149,8 @@
     .neon-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
     .nr { border-radius: 10px; padding: 10px 6px; text-align: center; font-weight: 800; font-size: 14px; color: #0D1021; }
     .nr.mint { background: #00E676; } .nr.pink { background: #FF5252; } .nr.cyan { background: #18FFFF; }
+    .neon-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 18px; }
+    .neon-hero-actions .btn { text-align: center; }
     .neon-cards .card { background: #0F1330; border-color: #262C57; }
     .neon-full { border-color: rgba(0,230,118,.5) !important; box-shadow: 0 0 24px rgba(0,230,118,.12); }
     .neon-list { margin: 8px 0 16px; padding-left: 18px; color: var(--muted); font-size: 14px; }
@@ -212,7 +214,7 @@
       <a class="btn ghost" href="https://goodjoint.gumroad.com/l/MBGJOE" target="_blank" rel="noopener">Get the Full Edition</a>
       <div class="quick">
         <a class="qcard" href="#blueprint"><span class="ic">📘</span><b>The Blueprint</b><small>Free map or the $9 exact route</small></a>
-        <a class="qcard neonq" href="#neon-edge"><span class="badge">NEW</span><span class="ic">📈</span><b>Neon Edge</b><small>My trading indicator, TradingView + Webull</small></a>
+        <a class="qcard neonq" href="#neon-edge"><span class="badge">NEW</span><span class="ic">📈</span><b>Neon Edge</b><small>Free TradingView levels and zones</small></a>
         <a class="qcard" href="#level"><span class="ic">🧮</span><b>Free Tools</b><small>Level quiz + retirement calculators</small></a>
         <a class="qcard" href="https://discord.gg/taadDte4Mn" target="_blank" rel="noopener"><span class="ic">💬</span><b>Free Signals</b><small>Daily game plan in our Discord</small></a>
       </div>
@@ -362,7 +364,11 @@
     <section id="neon-edge" class="neon">
       <div class="neon-tag">NEW &middot; TRADING INDICATOR</div>
       <h2>MBG JOE <span class="nm">Neon</span> <span class="np">Edge</span></h2>
-      <p class="sub">My own indicator. Key levels, Fair Value Gap zones and graded BUY/SELL signals, all labeled in plain English. Works on TradingView (free plan too) and Webull Desktop.</p>
+      <p class="sub">Start with key levels and Fair Value Gap zones on TradingView, including its free plan. The Full edition adds graded signals and Webull Desktop files.</p>
+      <div class="neon-hero-actions">
+        <a class="btn neon-buy" href="https://goodjoint.gumroad.com/l/NeonEdgeFree">Get Neon Edge Free</a>
+        <a class="btn ghost" href="#neon-edge-editions">Compare editions</a>
+      </div>
       <img class="neon-shot" src="img/neon-edge-mockup.png" width="1200" height="675" alt="MBG JOE Neon Edge on a 15m chart: key levels, buy and sell zones, a graded BUY signal with a best entry fill, stop and targets, and a trailing stop" loading="lazy">
       <p class="note" style="margin-top:6px">Illustration of what the indicator draws. Not a real trade.</p>
       <div class="neon-rules">
@@ -371,10 +377,10 @@
         <div class="nr cyan">Read the newest label</div>
       </div>
       <h3 class="pf-title">Works on your platform</h3>
-      <p class="sub" style="margin-bottom:10px">One download. Open it, tap the app you trade on, and follow the steps. New platforms are free updates for buyers.</p>
+      <p class="sub" style="margin-bottom:10px">The Free edition is for TradingView. Full includes the TradingView indicator and four Webull Desktop editions. Follow the setup steps for your platform.</p>
       <div class="pf-grid">
         <div class="pfm"><b>TradingView</b><span>✓ Web, desktop, phone</span></div>
-        <div class="pfm"><b>Webull Desktop</b><span>✓ 4 versions, 1m to yearly</span></div>
+        <div class="pfm"><b>Webull Desktop</b><span>✓ 4 Full editions, matched to chart horizon</span></div>
         <div class="pfm soon"><b>thinkorswim</b><span>Coming soon</span></div>
         <div class="pfm soon"><b>NinjaTrader 8</b><span>Coming soon</span></div>
         <div class="pfm soon"><b>MetaTrader 5</b><span>Coming soon</span></div>
@@ -386,7 +392,7 @@
         <b>Free daily in our Discord.</b> A morning game plan at 8:45am ET, live signals from the Neon Edge rules (stocks and ETFs), and market news. Plus <b>BOSS</b>: the daily market type and crash radar, smart money moves, and a weekly scoreboard that grades every signal, wins and losses. Educational, not financial advice.
         <a class="btn discord" href="https://discord.gg/taadDte4Mn" target="_blank" rel="noopener">Join the Discord</a>
       </div>
-      <div class="grid neon-cards">
+      <div class="grid neon-cards" id="neon-edge-editions">
         <div class="card">
           <div class="num" style="color:#18FFFF">FREE</div>
           <h3>Levels &amp; Zones</h3>
@@ -403,7 +409,7 @@
           <h3>Everything + Signals</h3>
           <ul class="neon-list">
             <li>Everything in Free</li>
-            <li>BUY/SELL signals graded A+, A or B by a 7-check score, from the 15m chart up</li>
+            <li>Graded signals start at 15 minutes. Shorter charts show levels and zones in the full chart editions; signals-only editions don’t add those overlays.</li>
             <li>BEST ENTRY on every signal, with FILLED or "don't chase"</li>
             <li>Stop-loss and take-profit zones drawn on every signal</li>
             <li>TP1 then trailing-stop runner aimed at TP2</li>
@@ -418,16 +424,16 @@
       </div>
       <div class="neon-opts">
         <h3>Options &amp; LEAPS</h3>
-        <p>Every signal also shows how far out to pick an option expiry, based on how long trades lasted in testing:</p>
+        <p>Some TradingView labels show educational examples of option-expiry horizons. The examples aren’t trade recommendations and the options themselves were not backtested.</p>
         <ul class="neon-list">
           <li><b>Day trades (15m):</b> 3+ days out, not 0DTE</li>
           <li><b>Swing (1h):</b> 1 to 2 weeks out</li>
           <li><b>Daily:</b> about 6 months out</li>
-          <li><b>Weekly:</b> LEAPS-style, about 2 years out. These are the rarest signals, about 4 a year across the tickers tested.</li>
+          <li><b>Weekly:</b> a longer-dated, LEAPS-style example</li>
         </ul>
         <p class="note" style="margin:8px 0 0">Option prices were NOT backtested. Time decay, volatility drops and wide bid/ask spreads can lose money even when the stock call is right. Options can go to zero.</p>
       </div>
-      <p class="note"><b>Most proven in our testing:</b> weekly and daily (the most history), then 15m (only about 60 days of data so far). <b>Least proven:</b> 1h.</p>
+      <p class="note">Historical tests used different amounts of data by timeframe. A chart loading correctly is not evidence of future performance.</p>
       <p class="note">Signals appear after a candle closes, so they react instead of guessing. Expect losing trades and losing streaks. It doesn't predict the market.</p>
       <div class="disclaimer neon-disc">
         Results not guaranteed. No indicator can promise profits. Past results, including any examples or screenshots, do not guarantee future results. You are fully responsible for your own trading decisions and any losses. MBG JOE is not a licensed financial advisor, and nothing here is a recommendation to buy or sell anything.<br><br>
@@ -484,6 +490,7 @@
           <h3>Trading, Lives &amp; Gaming</h3>
           <p>Trading breakdowns, live streams, gaming, and the trading community.</p>
           <div class="btns">
+            <a class="btn ghost" href="https://www.facebook.com/MBGJOETV/" target="_blank" rel="noopener">Facebook</a>
             <a class="btn ghost" href="https://www.tiktok.com/@mbgjoetv" target="_blank" rel="noopener">TikTok</a>
             <a class="btn ghost" href="https://www.instagram.com/mbgjoetv" target="_blank" rel="noopener">Instagram</a>
             <a class="btn ghost" href="https://www.youtube.com/@mbgjoetv" target="_blank" rel="noopener">YouTube</a>
@@ -658,3 +665,4 @@
 <script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>
+
