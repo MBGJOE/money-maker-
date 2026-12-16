@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Account Challenge | MBG JOE</title>
+<meta name="description" content="A free 10-session paper-trading challenge. Practice your process without risking money.">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<style>
+:root{color-scheme:dark;--bg:#10141e;--card:#1b2333;--text:#f1f5fa;--muted:#c4ccda;--accent:#91f5bd;--line:#66788f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}header,main,footer{max-width:68rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,6vw,3.7rem);margin:.35em 0}h2{font-size:clamp(1.35rem,4vw,2rem)}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe48f;outline-offset:3px}.tag{color:var(--accent);font-weight:700}.intro{font-size:1.15rem;max-width:44rem}.card{border:1px solid var(--line);border-radius:1rem;background:var(--card);margin:1.5rem 0;padding:clamp(1rem,3vw,2rem)}.quiet,small{color:var(--muted)}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1rem}label{display:block;font-weight:650}.field{margin-top:.3rem;width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:.4rem;padding:.55rem;min-height:44px;font:inherit}button,.cta{display:inline-block;background:var(--accent);color:#102319;border:0;border-radius:.45rem;padding:.65rem .9rem;min-height:44px;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}#result{margin-top:1rem;white-space:pre-line;color:var(--text)}.score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding-left:1.8rem}.score-grid li{border:1px solid var(--line);padding:.45rem;border-radius:.35rem;break-inside:avoid}li{margin:.25rem 0}.journal-line{min-height:1.9rem;border-bottom:1px solid var(--line);margin-bottom:.6rem}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:1rem;z-index:1}
+@media(max-width:40rem){.inputs,.score-grid{grid-template-columns:1fr}}
+@media print{*{background:#fff!important;color:#000!important}header,footer,button,.skip,.noprint{display:none!important}.card{margin:.5rem 0;padding:.5rem;border:0}main{max-width:none;padding:0}.score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journal{break-before:page}.journal-line{min-height:2.4rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="./">← MBG JOE home</a></header>
+<main id="main">
+<p class="tag">FREE • PAPER TRADING ONLY</p>
+<h1>Small Account Challenge</h1>
+<p class="intro">Ten sessions. Pick a simulated balance and practice getting selective. The goal isn’t to double an account. It’s to make good decisions, even when the best move is to sit out.</p>
+<p>Follow along in the <a href="https://discord.gg/taadDte4Mn">main MBG JOE Discord</a>. No deposit, brokerage connection, or personal account details needed.</p>
+<section class="card" aria-labelledby="rules">
+<h2 id="rules">The 10-session challenge</h2>
+<ol>
+<li>Pick a $250, $500, or $1,000 paper balance. Write down your own per-idea paper budget before the session.</li>
+<li>Mark the first hour’s high and low. For U.S. stocks and ETFs during a regular session, that’s 9:30–10:30 a.m. Eastern. Use only a completed 5-minute candle to confirm a key-level break. Check the last completed 15-minute, 1-hour, and 4-hour candles for context. No clear read? Log a skip.</li>
+<li>Before simulating an entry, write the level that invalidates your idea and check the spread and cost. For practice fills, use the ask on entry and the bid on exit, add fees, and don’t assume a stop will fill at your chosen price. If data is stale or missing, skip.</li>
+<li>Score your process and log the result. A well-documented loss or skip earns the same points as a win. A perfect day is 4 points, not a profit target.</li>
+</ol>
+</section>
+<section class="card noprint" aria-labelledby="check-heading">
+<h2 id="check-heading">Can one contract fit your paper budget?</h2>
+<p id="check-help">Use made-up quotes or quotes from a replay. This checks one standard long call or put with a 100-share multiplier, using the ask as a simulated entry. It does not grade a trade or recommend a budget.</p>
+<form id="checker" aria-describedby="check-help">
+<div class="inputs">
+<label>Simulated balance<select id="balance" class="field"><option value="250">$250</option><option value="500">$500</option><option value="1000">$1,000</option></select></label>
+<label>Paper budget per idea ($)<input id="budget" class="field" type="number" inputmode="decimal" min=".01" max="1000" step=".01" required placeholder="e.g., 25"></label>
+<label>Bid per share ($)<input id="bid" class="field" type="number" inputmode="decimal" min="0" max="99999.99" step=".01" required placeholder="e.g., 0.19"></label>
+<label>Ask per share ($)<input id="ask" class="field" type="number" inputmode="decimal" min=".01" max="99999.99" step=".01" required placeholder="e.g., 0.23"></label>
+<label>Estimated total fees for this example ($)<input id="fees" class="field" type="number" inputmode="decimal" min="0" max="9999.99" step=".01" value="0" required></label>
+</div>
+<button type="submit">Check paper cost</button>
+</form>
+<div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript><p>JavaScript is disabled. Estimate cost as ask × 100 + fees and spread cost as (ask − bid) × 100.</p></noscript>
+<p class="quiet"><small>Assumes a standard U.S. equity or ETF option, no exercise, no assignment, and no adjusted contract. If the option expires worthless, the long holder can lose the entire premium plus applicable fees. The spread estimate assumes unchanged quotes, not guaranteed fills. A low-priced contract can still be illiquid or lose its entire premium. See <a href="https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications">OCC contract specifications</a> and the <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">options disclosure document</a>. Entries aren’t saved or sent by this tool.</small></p>
+</section>
+<section class="card" aria-labelledby="score">
+<h2 id="score">Scorecard · 40 possible points</h2>
+<p>One point each: <b>1.</b> Marked levels and waited for a closed candle (or recorded that no trigger closed). <b>2.</b> Checked higher timeframes. <b>3.</b> Checked cost/spread before simulating a fill, or wrote why there was no fill. <b>4.</b> Logged the outcome and one lesson.</p>
+<ol class="score-grid">
+<li>Session 1: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 2: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 3: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 4: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 5: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 6: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 7: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 8: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 9: ___ / 4 • Win / Loss / Flat / Skip</li>
+<li>Session 10: ___ / 4 • Win / Loss / Flat / Skip</li>
+</ol>
+<p>Total: ___ / 40</p>
+<button type="button" id="print">Print scorecard & journal</button>
+</section>
+<section class="card journal" aria-labelledby="journal">
+<h2 id="journal">One-session journal</h2>
+<p>Print a fresh copy or use these prompts in your own notes.</p>
+<div class="journal-line">Session/date, symbol and simulated balance:</div>
+<div class="journal-line">First-hour high/low and other key levels:</div>
+<div class="journal-line">What closed on 5m? What did 15m, 1h and 4h show?</div>
+<div class="journal-line">Idea invalidation, paper budget, bid/ask and fees:</div>
+<div class="journal-line">Paper entry/exit, simulated net result or reason for skipping:</div>
+<div class="journal-line">Score out of 4 and one change for next time:</div>
+</section>
+</main>
+<footer><p>MBG JOE • Educational practice, not financial advice. Simulated results don’t predict future outcomes.</p></footer>
+<script>
+'use strict';
+const money = (cents) => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function paperCost(balance,budget,bid,ask,fees) {
+  if (![balance,budget,bid,ask,fees].every(Number.isSafeInteger) || ![25000,50000,100000].includes(balance) ||
+    budget<1 || budget>balance || bid<0 || ask<1 || bid>ask || ask>9999999 || fees<0 || fees>999999) return null;
+  const premium=ask*100, spread=(ask-bid)*100, total=premium+fees;
+  return {premium,spread,total,fit:total<=budget&&total<=balance,percent:total*100/balance};
+}
+const field = (id) => Math.round(document.getElementById(id).valueAsNumber*100);
+const result = document.getElementById('result');
+document.getElementById('checker').addEventListener('submit',event=>{
+  event.preventDefault();
+  const c = paperCost(...['balance','budget','bid','ask','fees'].map(id =>
+    id==='balance' ? Number(document.getElementById(id).value)*100 : field(id)));
+  if (!c) {result.textContent='Check the numbers: budget cannot exceed the paper balance, and bid cannot be higher than ask.';return;}
+  result.textContent=(c.fit?'Within the paper budget. That does not make it a good trade.':'Over the paper budget. Log a skip.')+
+    '\nPremium at ask: '+money(c.premium)+' • Estimated total including fees: '+money(c.total)+
+    '\nSpread cost at unchanged quotes: '+money(c.spread)+' • Share of paper balance at risk: '+c.percent.toFixed(2)+'%'+
+    '\nIf it expires worthless in this example: up to '+money(c.total)+' lost, including estimated fees.';
+});
+document.getElementById('print').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
