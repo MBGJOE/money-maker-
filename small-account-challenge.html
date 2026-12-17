@@ -9,6 +9,7 @@
 <style>
 :root{color-scheme:dark;--bg:#10141e;--card:#1b2333;--text:#f1f5fa;--muted:#c4ccda;--accent:#91f5bd;--line:#66788f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}header,main,footer{max-width:68rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,6vw,3.7rem);margin:.35em 0}h2{font-size:clamp(1.35rem,4vw,2rem)}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe48f;outline-offset:3px}.tag{color:var(--accent);font-weight:700}.intro{font-size:1.15rem;max-width:44rem}.card{border:1px solid var(--line);border-radius:1rem;background:var(--card);margin:1.5rem 0;padding:clamp(1rem,3vw,2rem)}.quiet,small{color:var(--muted)}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1rem}label{display:block;font-weight:650}.field{margin-top:.3rem;width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:.4rem;padding:.55rem;min-height:44px;font:inherit}button,.cta{display:inline-block;background:var(--accent);color:#102319;border:0;border-radius:.45rem;padding:.65rem .9rem;min-height:44px;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}#result{margin-top:1rem;white-space:pre-line;color:var(--text)}.score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding-left:1.8rem}.score-grid li{border:1px solid var(--line);padding:.45rem;border-radius:.35rem;break-inside:avoid}li{margin:.25rem 0}.journal-line{min-height:1.9rem;border-bottom:1px solid var(--line);margin-bottom:.6rem}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:1rem;z-index:1}
+.risk-steps{padding-inline-start:1.4rem}.risk-steps li{margin-block:.55rem}.risk-chart{margin:1rem 0;max-width:36rem}.risk-chart dl{margin:.6rem 0 0}.risk-chart dt{font-weight:700}.risk-chart dd{margin:0 0 .45rem}.risk-track{height:.65rem;margin:.28rem 0 .7rem;background:var(--bg);border:1px solid var(--line);border-radius:1rem;overflow:hidden}.risk-bar{display:block;height:100%}.risk-bar.loss{width:50%;background:#ff9eaf}.risk-bar.gain{width:100%;background:var(--accent)}
 @media(max-width:40rem){.inputs,.score-grid{grid-template-columns:1fr}}
 @media print{*{background:#fff!important;color:#000!important}header,footer,button,.skip,.noprint{display:none!important}.card{margin:.5rem 0;padding:.5rem;border:0}main{max-width:none;padding:0}.score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journal{break-before:page}.journal-line{min-height:2.4rem}}
 </style>
@@ -20,8 +21,8 @@
 <p class="tag">FREE • PAPER TRADING ONLY</p>
 <h1>Small Account Challenge</h1>
 <p class="intro">Ten sessions. Pick a simulated balance and practice getting selective. The goal isn’t to double an account. It’s to make good decisions, even when the best move is to sit out.</p>
-<p>Follow along in the <a href="https://discord.gg/taadDte4Mn">main MBG JOE Discord</a>. No deposit, brokerage connection, or personal account details needed.</p>
-<p>Already in the Discord? <a href="https://discord.com/channels/1444457133985759446/1582769044543643728">Open the Small Account Challenge channel</a>.</p>
+<p>Follow along in the <a href="https://discord.gg/taadDte4Mn">main MBG JOE Discord</a>, then open <strong>#start-here</strong> for rules and a channel guide. No deposit, brokerage connection, or personal account details needed.</p>
+<p>Already in the Discord? <a href="https://discord.com/channels/1444457133985759446/1582769044543643728">Open the Small Account Challenge channel</a> and look for the pinned setup-alert guide. The tools below are for practice.</p>
 <section class="card" aria-labelledby="rules">
 <h2 id="rules">The 10-session challenge</h2>
 <ol>
@@ -30,6 +31,24 @@
 <li>Before simulating an entry, write the level that invalidates your idea and check the spread and cost. For practice fills, use the ask on entry and the bid on exit, add fees, and don’t assume a stop will fill at your chosen price. If data is stale or missing, skip.</li>
 <li>Score your process and log the result. A well-documented loss or skip earns the same points as a win. A perfect day is 3 points, not a profit target.</li>
 </ol>
+</section>
+<section class="card noprint" aria-labelledby="size-heading">
+<p class="tag">ILLUSTRATION • MADE-UP NUMBERS</p>
+<h2 id="size-heading">Size a paper stock trade in three steps</h2>
+<p>Example: You’re practicing a long stock setup. The entry is $20, the stop level is $19.50, and the target is $21. Use a $10 paper risk budget and $200 of paper cash for this idea. These are example inputs, not recommendations.</p>
+<ol class="risk-steps">
+<li><strong>Find the planned risk per share.</strong> Entry minus stop: $20 − $19.50 = $0.50.</li>
+<li><strong>Check both limits.</strong> $10 risk budget ÷ $0.50 = 20 shares. $200 cash ÷ $20 = 10 shares. Round down to whole shares and use the smaller number: <strong>10 paper shares</strong>. If fewer than one fits, log a skip.</li>
+<li><strong>Compare planned reward with planned risk.</strong> $21 − $20 = $1 of potential reward per share. $1 ÷ $0.50 = 2, or <strong>2:1 reward to risk</strong> before costs. That ratio does not tell you the odds of winning.</li>
+</ol>
+<figure class="risk-chart">
+<figcaption><strong>At 10 paper shares, before costs</strong></figcaption>
+<dl>
+<dt>Risk at the planned stop</dt><dd>$5 of planned loss<div class="risk-track" aria-hidden="true"><span class="risk-bar loss"></span></div></dd>
+<dt>Reward at the planned target</dt><dd>$10 of potential gain<div class="risk-track" aria-hidden="true"><span class="risk-bar gain"></span></div></dd>
+</dl>
+</figure>
+<p class="quiet">This ignores fees and slippage (getting a different fill price than planned). With a price gap or fast market, a stop may fill at a worse price and losses can exceed the planned amount. <a href="https://syndication.finra.org/content/understanding-order-types-can-save-time-and-money">Read FINRA’s guide to stop orders</a>. Options use different math; the practice checker below uses the option premium and fees instead.</p>
 </section>
 <section class="card noprint" aria-labelledby="check-heading">
 <h2 id="check-heading">Can one contract fit your paper budget?</h2>
