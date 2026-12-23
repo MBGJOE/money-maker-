@@ -212,7 +212,7 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 
 **Options & LEAPS box:** Every signal also shows how far out to pick an option expiry, based on how long trades lasted in testing:
 - Day trades (15m): 3+ days out, not 0DTE
-- Swing (1h): 1 to 2 weeks out
+- Swing (1h): 1 to 2 weeks out. Heads up: 1h signals did not hold up in our Dec 2026 retest, so the Discord bot no longer posts them.
 - Daily: about 6 months out
 - Weekly: LEAPS-style, about 2 years out. These are the rarest signals, about 4 a year across the tickers tested.
 - Small print: Option prices were NOT backtested. Time decay, volatility drops and wide bid/ask spreads can lose money even when the stock call is right. Options can go to zero.
