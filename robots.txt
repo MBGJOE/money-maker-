@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mbgjoe.github.io/money-maker-/sitemap.xml
