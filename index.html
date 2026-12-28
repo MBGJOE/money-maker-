@@ -419,7 +419,8 @@
             <li>Settings tuned per chart size on 23 tickers, daily back to 2000</li>
             <li>Signals pause in sideways markets and news spikes</li>
             <li>SIGNALS ONLY clean chart option</li>
-            <li>Options expiry hint on every signal (not backtested)</li>
+            <li>Hold time on every buy signal, from how long past trades lasted</li>
+            <li>Options expiry hint on every signal. Daily calls lost money in our tests, so paper trade first</li>
             <li>Alerts, Webull versions, setup and How to Read guides</li>
           </ul>
           <a class="btn neon-buy" href="https://goodjoint.gumroad.com/l/NeonEdge">Buy Neon Edge, $29</a>
@@ -427,13 +428,13 @@
       </div>
       <div class="neon-opts">
         <h3>Options &amp; LEAPS</h3>
-        <p>Some TradingView labels show educational examples of option-expiry horizons. The examples aren’t trade recommendations and the options themselves were not backtested.</p>
+        <p>Some TradingView labels show educational examples of option-expiry horizons. The examples aren’t trade recommendations.</p>
         <ul class="neon-list">
           <li><b>15m and 1h:</b> off. They did not hold up in our Dec 2026 retests, so the Discord bot no longer posts them.</li>
-          <li><b>Daily:</b> about 6 months out</li>
-          <li><b>Weekly:</b> a longer-dated, LEAPS-style example</li>
+          <li><b>Daily:</b> about 6 months out. Past trades usually lasted 2 weeks to 3 months.</li>
+          <li><b>Weekly:</b> a longer-dated, LEAPS-style example. Past trades usually lasted 4 to 19 months.</li>
         </ul>
-        <p class="note" style="margin:8px 0 0">Option prices were NOT backtested. Time decay, volatility drops and wide bid/ask spreads can lose money even when the stock call is right. Options can go to zero.</p>
+        <p class="note" style="margin:8px 0 0">Buying calls on the daily signals lost money in our tests, which used estimated option prices. Time decay, volatility drops and wide bid/ask spreads can lose money even when the stock call is right. Options can go to zero.</p>
       </div>
       <p class="note">Historical tests used different amounts of data by timeframe. A chart loading correctly is not evidence of future performance.</p>
       <p class="note">Signals appear after a candle closes, so they react instead of guessing. Expect losing trades and losing streaks. It doesn't predict the market.</p>
