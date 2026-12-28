@@ -163,7 +163,8 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 | Kids' accounts and 529 schedule | No | Yes |
 | Protect the Dynasty | No | Yes |
 | Trade checklist | No | Yes |
-| The Fast Lane: adding trading the careful way, plus a trade log | No | Yes |
+| Neon Edge explained: how the chart indicator helps | Yes | Yes |
+| The Fast Lane: my 4 simple trading rules, with a picture | No | Yes |
 | Freedom Ratio tracker | No | Yes |
 | Crash Playbook (every crash type and who wins) | No | Yes |
 | Crash proof flip with cash paycheck buffer | No | Yes |
