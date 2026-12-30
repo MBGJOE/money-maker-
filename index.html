@@ -668,6 +668,18 @@
   income.addEventListener('input', updateRatio);
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
+<!-- Visitor counter (GoatCounter): counts visits, where people came from, and which buttons get clicked. No cookies. -->
+<script data-goatcounter="https://mbgjoe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  // Count clicks on every outside link (Gumroad, Discord, apps, socials) by a short name
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='http']");
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var u = new URL(a.href);
+    var name = (u.hostname.replace("www.", "") + u.pathname).replace(/\/$/, "");
+    window.goatcounter.count({ path: "click: " + name, title: a.textContent.trim().slice(0, 60), event: true });
+  });
+</script>
 </body>
 </html>
 
