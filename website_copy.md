@@ -163,6 +163,8 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 | Kids' accounts and 529 schedule | No | Yes |
 | Protect the Dynasty | No | Yes |
 | Trade checklist | No | Yes |
+| Neon Edge explained: how the chart indicator helps | Yes | Yes |
+| The Fast Lane: my 4 simple trading rules, with a picture | No | Yes |
 | Freedom Ratio tracker | No | Yes |
 | Crash Playbook (every crash type and who wins) | No | Yes |
 | Crash proof flip with cash paycheck buffer | No | Yes |
@@ -179,7 +181,7 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 
 **Subhead:** My own indicator. Key levels, Fair Value Gap zones and graded BUY/SELL signals, all labeled in plain English. Works on TradingView (free plan too) and Webull Desktop.
 
-**Picture:** 15m chart illustration (img/neon-edge-mockup.png). Note under it: Illustration of what the indicator draws. Not a real trade.
+**Picture:** Daily chart illustration (img/neon-edge-mockup.png). Note under it: Illustration of what the indicator draws. Not a real trade.
 
 **Three rules:** Green = up · Red = down · Read the newest label
 
@@ -199,23 +201,23 @@ If monthly bills is empty or $0, show: "Enter your monthly bills to see your rat
 
 **FULL card (Everything + Signals):**
 - Everything in Free
-- BUY/SELL signals graded A+, A or B by a 7-check score, from the 15m chart up
-- BEST ENTRY on every signal, with FILLED or "don't chase"
+- BUY/SELL signals graded A+, A or B by a 7-check score, on daily and weekly charts, plus crypto breakouts on TradingView
+- A Practice switch to paper trade the 15m and 1h signals that didn't hold up in longer tests
 - Stop-loss and take-profit zones drawn on every signal
 - TP1 then trailing-stop runner aimed at TP2
 - Settings tuned per chart size on 23 tickers, daily back to 2000
 - Signals pause in sideways markets and news spikes
 - SIGNALS ONLY clean chart option
-- Options expiry hint on every signal (not backtested)
+- Hold time on every buy signal, from how long past trades lasted
+- Options expiry hint on every signal. Daily calls lost money in our tests, so paper trade first
 - Alerts, Webull versions, setup and How to Read guides
 - Button: Buy Neon Edge, $29 (goodjoint.gumroad.com/l/NeonEdge)
 
 **Options & LEAPS box:** Every signal also shows how far out to pick an option expiry, based on how long trades lasted in testing:
-- Day trades (15m): 3+ days out, not 0DTE
-- Swing (1h): 1 to 2 weeks out
+- 15m and 1h: off. They did not hold up in our Dec 2026 retests, so the Discord bot no longer posts them.
 - Daily: about 6 months out
 - Weekly: LEAPS-style, about 2 years out. These are the rarest signals, about 4 a year across the tickers tested.
-- Small print: Option prices were NOT backtested. Time decay, volatility drops and wide bid/ask spreads can lose money even when the stock call is right. Options can go to zero.
+- Small print: Buying calls on the daily signals lost money in our tests, which used estimated option prices. Time decay, volatility drops and wide bid/ask spreads can lose money even when the stock call is right. Options can go to zero.
 
 **Note:** Signals appear after a candle closes, so they react instead of guessing. Expect losing trades and losing streaks. It doesn't predict the market.
 
