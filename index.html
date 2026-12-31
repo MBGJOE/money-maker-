@@ -671,10 +671,21 @@
 <!-- Visitor counter (GoatCounter): counts visits, where people came from, and which buttons get clicked. No cookies. -->
 <script data-goatcounter="https://mbgjoe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-  // Count clicks on every outside link (Gumroad, Discord, apps, socials) by a short name
+  // Count the two public learning entry points and preserve existing outbound events.
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[href^='http']");
+    var a = e.target.closest && e.target.closest("a[href]");
     if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var href = a.getAttribute("href");
+    var entry = {
+      "neon-edge-guide.html": ["guide-open", "Open Neon Edge guide"],
+      "small-account-challenge.html": ["paper-practice-open", "Open paper practice"]
+    };
+    if (Object.prototype.hasOwnProperty.call(entry, href)) {
+      var event = entry[href];
+      window.goatcounter.count({ path: event[0], title: event[1], event: true });
+      return;
+    }
+    if (!/^https?:\/\//i.test(href)) return;
     var u = new URL(a.href);
     var name = (u.hostname.replace("www.", "") + u.pathname).replace(/\/$/, "");
     window.goatcounter.count({ path: "click: " + name, title: a.textContent.trim().slice(0, 60), event: true });
