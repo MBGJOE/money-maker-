@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Crypto Levels | MBG JOE</title>
+<meta name="description" content="Free live crypto board. See where Bitcoin, Ethereum, Solana, XRP and Cardano sit against yesterday's high and low.">
+<link rel="canonical" href="https://mbgjoe.github.io/money-maker-/live.html"><meta property="og:type" content="website"><meta property="og:site_name" content="MBG JOE"><meta property="og:title" content="Live Crypto Levels | MBG JOE"><meta property="og:description" content="Free live crypto board. See where each coin sits against yesterday's high and low."><meta property="og:url" content="https://mbgjoe.github.io/money-maker-/live.html"><meta property="og:image" content="https://mbgjoe.github.io/money-maker-/img/logo-512.png"><meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<style>
+:root{color-scheme:dark;--bg:#10141e;--card:#1b2333;--text:#f1f5fa;--muted:#c4ccda;--accent:#91f5bd;--line:#66788f;--down:#ff9eaf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}
+header,main,footer{max-width:68rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}
+h1,h2{line-height:1.2}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.35em 0}h2{font-size:1.25rem;margin:0}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid #ffe48f;outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem 1rem;z-index:2}
+.tag{color:var(--accent);font-weight:700}.intro{font-size:1.15rem;max-width:44rem}.quiet,footer{color:var(--muted);font-size:.95rem}
+#status{display:inline-block;border:1px solid var(--line);border-radius:2rem;padding:.25rem .9rem;font-weight:650}
+#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin:1.25rem 0}
+.card{border:1px solid var(--line);border-radius:1rem;background:var(--card);padding:1.1rem}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem}
+.price{font-size:1.9rem;font-weight:750;font-variant-numeric:tabular-nums;margin:.15rem 0}
+.up{color:var(--accent)}.down{color:var(--down)}.read{font-weight:650;min-height:3.1em;margin:.4rem 0 .2rem}
+.bar{position:relative;height:.6rem;margin:1rem .45rem .45rem;border-radius:1rem;background:linear-gradient(90deg,var(--down),#ffe48f,var(--accent))}
+.dot{position:absolute;top:50%;width:1.1rem;height:1.1rem;margin:-.55rem 0 0 -.55rem;border-radius:50%;background:#fff;border:3px solid var(--bg);left:50%}
+.ends{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}.ends div:last-child{text-align:right}
+svg{display:block;width:100%;height:3.5rem;margin-top:.7rem}polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.box{border:1px solid var(--line);border-radius:1rem;padding:1rem 1.25rem;margin:1.25rem 0}
+.btn{display:inline-block;background:var(--accent);color:#10141e;font-weight:750;text-decoration:none;border-radius:.7rem;padding:.7rem 1.1rem;margin:.3rem .5rem .3rem 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="./">← MBG JOE home</a></header>
+<main id="main">
+<p class="tag">FREE • LIVE • EDUCATION ONLY</p>
+<h1>Live Crypto Levels</h1>
+<p class="intro">Yesterday's high is the ceiling. Yesterday's low is the floor. The white dot shows where the price is right now.</p>
+<p><span id="status" role="status">Connecting…</span></p>
+<div id="board"></div>
+<noscript><p>Turn on JavaScript to see live prices.</p></noscript>
+<section class="box">
+<h2>How to read it</h2>
+<ul>
+<li><b>Above the ceiling:</b> buyers pushed past yesterday's high.</li>
+<li><b>Below the floor:</b> sellers pushed past yesterday's low.</li>
+<li><b>In between:</b> price has not picked a side yet.</li>
+</ul>
+<p>A level is a place to pay attention. It is not a signal to buy or sell.</p>
+</section>
+<p><a class="btn" href="https://goodjoint.gumroad.com/l/NeonEdgeFree" rel="noopener">Get free levels on your own chart</a> <a class="btn" href="https://discord.gg/taadDte4Mn" rel="noopener">Join the free Discord</a></p>
+</main>
+<footer>
+<p><b>Market Data: Kraken.</b> Kraken did not build this page and does not sponsor or endorse it.</p>
+<p>A day here runs midnight to midnight UTC, the way crypto days are counted. Prices can be late or wrong. Education only, not financial advice. You can lose money trading crypto.</p>
+<p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var COINS = [["BTC/USD", "Bitcoin"], ["ETH/USD", "Ethereum"], ["SOL/USD", "Solana"], ["XRP/USD", "XRP"], ["ADA/USD", "Cardano"]];
+  var DAY = 864e5, STALE = 45e3, state = {}, board = document.getElementById("board"), status = document.getElementById("status");
+  var last = 0;
+
+  function money(n) {
+    var d = n >= 1000 ? 0 : n >= 10 ? 2 : 4;
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function say(text) { if (status.textContent !== text) status.textContent = text; }
+
+  COINS.forEach(function (c) {
+    var el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML = '<div class="row"><h2></h2><span class="chg"></span></div><div class="price">…</div><p class="read">Waiting for the first price.</p>' +
+      '<div class="bar" aria-hidden="true"><span class="dot"></span></div><div class="row ends"><div>Floor<br><b class="lo">…</b></div><div>Ceiling<br><b class="hi">…</b></div></div>' +
+      '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline></polyline></svg><div class="quiet span"></div>';
+    el.querySelector("h2").textContent = c[1];
+    board.appendChild(el);
+    state[c[0]] = { el: el, days: {}, hours: {} };
+  });
+
+  // Yesterday is the last FINISHED UTC day, never the one still moving.
+  function yesterday(s) {
+    var now = Date.now();
+    return s.days[now - now % DAY - DAY];
+  }
+
+  function draw(sym) {
+    var s = state[sym], q = function (x) { return s.el.querySelector(x); };
+    if (s.price) q(".price").textContent = money(s.price);
+    if (typeof s.chg === "number") {
+      q(".chg").textContent = (s.chg >= 0 ? "▲ +" : "▼ ") + s.chg.toFixed(2) + "% in 24h";
+      q(".chg").className = "chg " + (s.chg >= 0 ? "up" : "down");
+    }
+    var y = yesterday(s);
+    q(".lo").textContent = y ? money(y.low) : "…"; q(".hi").textContent = y ? money(y.high) : "…";
+    if (y && s.price) {
+      var at = y.high > y.low ? (s.price - y.low) / (y.high - y.low) : .5;
+      q(".dot").style.left = Math.max(0, Math.min(1, at)) * 100 + "%";
+      q(".read").textContent = s.price > y.high ? "Above yesterday's high. Buyers broke the ceiling." :
+        s.price < y.low ? "Below yesterday's low. Sellers broke the floor." :
+        at > .75 ? "Close to the ceiling. Watch what happens there." :
+        at < .25 ? "Close to the floor. Watch what happens there." : "In the middle of yesterday's range. No side picked yet.";
+    }
+    var pts = Object.keys(s.hours).map(Number).sort(function (a, b) { return a - b; }).slice(-24).map(function (k) { return s.hours[k]; });
+    if (pts.length > 1) {
+      var lo = Math.min.apply(0, pts), hi = Math.max.apply(0, pts), span = hi - lo || 1;
+      q(".span").textContent = "Last " + pts.length + " hours";
+      q("polyline").setAttribute("points", pts.map(function (p, i) { return (i / (pts.length - 1) * 100).toFixed(2) + "," + (38 - (p - lo) / span * 36).toFixed(2); }).join(" "));
+    }
+  }
+
+  function take(m) {
+    if (m.method === "subscribe" && m.success === false) { say("Kraken is not sending prices right now. Trying again soon."); return; }
+    if (!Array.isArray(m.data)) return;
+    m.data.forEach(function (d) {
+      var s = state[d.symbol];
+      if (!s) return;
+      if (m.channel === "ticker") { s.price = +d.last; s.chg = +d.change_pct; last = Date.now(); }
+      else if (m.channel === "ohlc") {
+        var t = Date.parse(d.interval_begin);
+        if (+d.interval === 1440) s.days[t] = { high: +d.high, low: +d.low };
+        else s.hours[t] = +d.close;
+      } else return;
+      draw(d.symbol);
+    });
+    if (last) say("● Live");
+  }
+
+  // Kraken gives one candle size per connection, so the small hourly line has its own. The board works fine without it.
+  function line(subs, main) {
+    var tries = 0, me;
+    function open() {
+      me = new WebSocket("wss://ws.kraken.com/v2");
+      me.onopen = function () {
+        subs.forEach(function (p) { p.symbol = COINS.map(function (c) { return c[0]; }); me.send(JSON.stringify({ method: "subscribe", params: p })); });
+      };
+      me.onmessage = function (e) { tries = 0; try { take(JSON.parse(e.data)); } catch (x) { /* one bad message never stops the board */ } };
+      me.onclose = function () {
+        if (main) say("Lost the connection. Reconnecting…");
+        setTimeout(open, Math.min(60e3, 2e3 * Math.pow(2, tries++)) + Math.random() * 1e3);
+      };
+    }
+    open();
+    return function () { if (me.readyState === 1) me.close(); };
+  }
+
+  setInterval(function () {
+    if (last && Date.now() - last > STALE) say("Prices are more than " + Math.round((Date.now() - last) / 1e3) + " seconds old. Reconnecting…");
+    if (last && Date.now() - last > 2 * STALE) { last = Date.now() - STALE; restart(); }
+  }, 5e3);
+  var restart = line([{ channel: "ticker" }, { channel: "ohlc", interval: 1440 }], true);
+  line([{ channel: "ohlc", interval: 60 }], false);
+})();
+</script>
+<script data-goatcounter="https://mbgjoe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
